@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Home — MyBlog{% endblock %}
+
+{% block content %}
+    <h1>Latest Posts</h1>
+
+    {% for post in posts %}
+        <div class="post-item">
+            <h2><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <div class="post-meta">
+                {{ post.created_at|date:"F j, Y" }}
+                {% if post.category %} 
+                    . {{ post.category.name }} 
+                {% endif %}
+            </div>
+            <p>{{ post.body|truncatewords:30 }}</p>
+        </div>
+    {% empty %}
+        <p>No posts published yet.</p>
+    {% endfor %}
+{% endblock %}

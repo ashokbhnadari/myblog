@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MyBlog{% endblock %}</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #222;
+            line-height: 1.6;
+        }
+        nav {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #222;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .post-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        .post-item h2 {
+            margin-bottom: 5px;
+        }
+        .post-item h2 a {
+            text-decoration: none;
+            color: #222;
+        }
+        .post-item h2 a:hover {
+            color: #555;
+        }
+        .post-meta {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .post-body {
+        margin-top: 20px;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        }
+        .post-body p {
+            margin-bottom: 20px;
+        }
+    
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">MyBlog</a>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
